@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Detalhes da Fazenda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .header-logo::before {
+            content: "🌿";
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(17, 24, 39, 0.8);
+            border-radius: 50px;
+            border: 1px solid #374151;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .btn-back {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: #047857;
+        }
+
+        .btn-back::before {
+            content: "←";
+            font-size: 16px;
+        }
+
+        .btn-edit {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-edit:hover {
+            background: #d97706;
+        }
+
+        .btn-edit::before {
+            content: "✏";
+            font-size: 16px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            margin-bottom: 80px;
+            min-height: calc(100vh - 160px);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Farm Header Section */
+        .farm-header {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .farm-main-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .farm-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .farm-name-section {
+            flex: 1;
+        }
+
+        .farm-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .farm-culture-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            margin-right: 12px;
+        }
+
+        .farm-status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .farm-contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(17, 24, 39, 0.5);
+            border-radius: 12px;
+            border: 1px solid #374151;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Section Styles */
+        .section {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            background: #059669;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        /* Area Info Grid */
+        .area-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .area-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .area-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .area-value {
+            font-size: 24px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .area-unit {
+            font-size: 14px;
+            color: #10b981;
+            font-weight: 500;
+        }
+
+        .percentage-bar {
+            margin-top: 12px;
+            height: 6px;
+            background: rgba(75, 85, 99, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .percentage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #059669, #10b981);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .percentage-text {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        /* Location Section */
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .location-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .location-icon {
+            width: 40px;
+            height: 40px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .location-info {
+            flex: 1;
+        }
+
+        .location-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .location-value {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Weather Section Styles */
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .weather-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .weather-icon {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .weather-data-icon {
+            width: 40px;
+            height: 40px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .weather-info {
+            flex: 1;
+        }
+
+        .weather-main {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .weather-description {
+            font-size: 14px;
+            color: #9ca3af;
+            text-transform: capitalize;
+        }
+
+        .weather-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .weather-value {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .weather-update-time {
+            text-align: center;
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+
+        /* Visits Section */
+        .visits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .visit-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .visit-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .visit-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .visit-date {
+            font-size: 18px;
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .visit-status {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .status-past {
+            background: rgba(75, 85, 99, 0.3);
+            color: #9ca3af;
+        }
+
+        .status-upcoming {
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+        }
+
+        .status-overdue {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+
+        /* Producer Info Section */
+        .producer-info {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .producer-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .producer-details {
+            flex: 1;
+        }
+
+        .producer-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .producer-contact {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        .btn-view-producer {
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-view-producer:hover {
+            background: rgba(5, 150, 105, 0.2);
+            border-color: #059669;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn-action {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-report {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-report:hover {
+            background: #047857;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+        }
+
+        .btn-schedule {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-schedule:hover {
+            background: rgba(251, 191, 36, 0.2);
+            border-color: #f59e0b;
+        }
+
+        .btn-delete {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-delete:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #dc2626;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .footer-left::before {
+            content: "©";
+            font-weight: 700;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #10b981;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .farm-contact-grid,
+            .area-grid,
+            .location-grid,
+            .visits-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .farm-header {
+                padding: 20px;
+            }
+            
+            .farm-main-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+            
+            .farm-name {
+                font-size: 24px;
+            }
+            
+            .farm-contact-grid,
+            .area-grid,
+            .location-grid,
+            .visits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .footer {
+                padding: 1rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .weather-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .farm-header,
+            .section {
+                padding: 16px;
+            }
+            
+            .farm-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .farm-name {
+                font-size: 20px;
+            }
+
+            .producer-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="#" class="header-logo"></a>
+                <h1 class="header-title">PlantIA</h1>
+            </div>
+            <div class="header-actions">
+                <div class="user-avatar">{{ user.username|first|upper }}</div>
+                <div class="user-info">
+                    {% if user.is_authenticated %}
+                        <div class="user-name">{{ user.username }}</div>
+                    {% else %}
+                        <div class="user-name">Visitante</div>
+                    {% endif %}
+                    {% if user.is_authenticated %}
+                        <div class="user-role">Agrônomo</div>
+                    {% else %}
+                        <div class="user-role">Convidado</div>
+                    {% endif %}
+                </div>
+                <a href="{% url 'index' %}" class="btn-back">Voltar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            {% for fazenda in dados %}
+            <!-- Farm Header -->
+            <div class="farm-header">
+                <div class="farm-main-info">
+                    <div class="farm-avatar">🏡</div>
+                    <div class="farm-name-section">
+                        <h1 class="farm-name">{{ fazenda.nome_fazenda }}</h1>
+                        <div>
+                            <div class="farm-culture-badge">{{ fazenda.cultura_principal }}</div>
+                            <div class="farm-status-badge">{{ fazenda.status_safra }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="farm-contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Localização</div>
+                            <div class="contact-value">{{ fazenda.cidade }}, {{ fazenda.estado }}</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🗺️</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Coordenadas</div>
+                            <div class="contact-value">
+                                {% if fazenda.coordenadas %}
+                                    {{ fazenda.coordenadas }}
+                                {% else %}
+                                    Não informado
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Information -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">📏</div>
+                    Informações de Área
+                </div>
+                <div class="area-grid">
+                    <div class="area-item">
+                        <div class="area-label">Área Total</div>
+                        <div class="area-value">{{ fazenda.hectares }}</div>
+                        <div class="area-unit">hectares</div>
+                    </div>
+                    <div class="area-item">
+                        <div class="area-label">Área Plantada</div>
+                        <div class="area-value">{{ fazenda.hectares_plantados }}</div>
+                        <div class="area-unit">hectares</div>
+                        <div class="percentage-bar">
+                            <div class="percentage-fill" ></div>
+                        </div>
+                        <div class="percentage-text">{% widthratio fazenda.hectares_plantados fazenda.hectares 100 %}% da área total</div>
+                    </div>
+                    <div class="area-item">
+                        <div class="area-label">Área Disponível</div>
+                        <div class="area-unit">hectares</div>
+                        <div class="percentage-bar">
+                            <div class="percentage-fill" ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Details -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">🌍</div>
+                    Localização Detalhada
+                </div>
+                <div class="location-grid">
+                    <div class="location-item">
+                        <div class="location-icon">🏛️</div>
+                        <div class="location-info">
+                            <div class="location-label">Estado</div>
+                            <div class="location-value">{{ fazenda.estado }}</div>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <div class="location-icon">🏘️</div>
+                        <div class="location-info">
+                            <div class="location-label">Cidade</div>
+                            <div class="location-value">{{ fazenda.cidade }}</div>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <div class="location-icon">🗺️</div>
+                        <div class="location-info">
+                            <div class="location-label">Coordenadas GPS</div>
+                            <div class="location-value">
+                                {% if fazenda.coordenadas %}
+                                    {{ fazenda.coordenadas }}
+                                {% else %}
+                                    Não informado
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Information -->
+            <div class="section" id="weather-section">
+                <div class="section-title">
+                    <div class="section-icon">🌤️</div>
+                    Condições Climáticas
+                </div>
+                <div class="weather-grid">
+                    <div class="weather-item">
+                        <div class="weather-icon">
+                            <img id="weather-icon" src="" alt="Weather Icon" style="width: 64px; height: 64px;">
+                        </div>
+                        <div class="weather-info">
+                            <div class="weather-main" id="weather-main"></div>
+                            <div class="weather-description" id="weather-description"></div>
+                        </div>
+                    </div>
+                    <div class="weather-item">
+                        <div class="weather-data-icon">🌡️</div>
+                        <div class="weather-info">
+                            <div class="weather-label">Temperatura</div>
+                            <div class="weather-value" id="weather-temp"></div>
+                        </div>
+                    </div>
+                    <div class="weather-item">
+                        <div class="weather-data-icon">💧</div>
+                        <div class="weather-info">
+                            <div class="weather-label">Umidade</div>
+                            <div class="weather-value" id="weather-humidity"></div>
+                        </div>
+                    </div>
+                    <div class="weather-item">
+                        <div class="weather-data-icon">🌪️</div>
+                        <div class="weather-info">
+                            <div class="weather-label">Vento</div>
+                            <div class="weather-value" id="weather-wind"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="weather-update-time" id="weather-update-time"></div>
+            </div>
+
+            <!-- Visit Schedule -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">📅</div>
+                    Agendamento de Visitas
+                </div>
+                <div class="visits-grid">
+                    <div class="visit-item">
+                        <div class="visit-icon">📋</div>
+                        <div class="visit-label">Última Visita</div>
+                        <div class="visit-date">
+                            {% if fazenda.data_ultima_visita %}
+                                {{ fazenda.data_ultima_visita|date:"d/m/Y" }}
+                            {% else %}
+                                Não registrada
+                            {% endif %}
+                        </div>
+                        <div class="visit-status status-past">
+                            {% if fazenda.data_ultima_visita %}
+                                Realizada
+                            {% else %}
+                                Pendente
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="visit-item">
+                        <div class="visit-icon">📌</div>
+                        <div class="visit-label">Próxima Visita</div>
+                        <div class="visit-date">
+                            {% if fazenda.data_proxima_visita %}
+                                {{ fazenda.data_proxima_visita|date:"d/m/Y" }}
+                            {% else %}
+                                Não agendada
+                            {% endif %}
+                        </div>
+                        <div class="visit-status status-upcoming">
+                            {% if fazenda.data_proxima_visita %}
+                                Agendada
+                            {% else %}
+                                Pendente
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="visit-item">
+                        <div class="visit-icon">⏱️</div>
+                        <div class="visit-label">Intervalo</div>
+                        <div class="visit-date">
+                            {% if fazenda.data_ultima_visita and fazenda.data_proxima_visita %}
+                                {{ fazenda.data_proxima_visita|timeuntil:fazenda.data_ultima_visita }}
+                            {% else %}
+                                Não calculado
+                            {% endif %}
+                        </div>
+                        <div class="visit-status status-upcoming">Entre visitas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producer Information -->
+            <div class="section">
+                <div class="section-title">
+                    <div class="section-icon">👤</div>
+                    Produtor Responsável
+                </div>
+                <div class="producer-info">
+                    <div class="producer-avatar">
+                        {{ fazenda.produtor.nome_produtor|slice:":1"|upper }}{{ fazenda.produtor.nome_produtor|slice:"1:2"|upper }}
+                    </div>
+                    <div class="producer-details">    
+                        <div class="producer-name">{{ fazenda.produtor.nome_produtor }}</div>
+                        <div class="producer-contact">📧 {{ fazenda.produtor.email }}</div>
+                        <div class="producer-contact">📱 {{ fazenda.produtor.telefone }}</div>
+                    </div>
+                    <a href="{% url 'ver_detalhes' fazenda.produtor.id %}" class="btn-view-producer">👁 Ver Perfil</a>
+                </div>
+            </div>
+
+            <!-- Action Buttons 
+             <div class="action-buttons">
+                <button class="btn-action btn-report" onclick="gerarRelatorio({{ fazenda.id }})">
+                    📊 Gerar Relatório
+                </button>
+                <button class="btn-action btn-schedule" onclick="agendarVisita()">
+                    📅 Agendar Visita
+                </button>
+                <button class="btn-action btn-delete" onclick="confirmDelete()">
+                    🗑️ Excluir Fazenda
+                </button>
+            </div>-->
+            
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">2025 PlantIA - Conectando agrônomos e produtores rurais</div>
+            <div class="footer-right">
+                <a href="#" class="footer-link">Suporte</a>
+                <a href="#" class="footer-link">Política de Privacidade</a>
+                <a href="#" class="footer-link">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Confirmar exclusão da fazenda
+        function confirmDelete() {
+            if (confirm('Tem certeza que deseja excluir esta fazenda? Esta ação não pode ser desfeita!')) {
+                alert('Fazenda excluída com sucesso!');
+                // Aqui você faria a requisição para o backend
+                // window.location.href = '/produtores/';
+            }
+        }
+
+        // Função para gerar relatório via AJAX
+        function gerarRelatorio(fazendaId) {
+            // Mostrar loading
+            const btnRelatorio = document.querySelector('.btn-report');
+            const textoOriginal = btnRelatorio.innerHTML;
+            btnRelatorio.innerHTML = '⏳ Gerando...';
+            btnRelatorio.disabled = true;
+
+            fetch(`/gerar-relatorio-fazenda/${fazendaId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value,
+                    'Content-Type': 'application/json',
+                },
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Relatório gerado com sucesso! Em breve você receberá por email.');
+                    console.log('Relatório:', data.relatorio);
+                } else {
+                    alert('Erro ao gerar relatório: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao gerar relatório. Tente novamente.');
+            })
+            .finally(() => {
+                // Restaurar botão
+                btnRelatorio.innerHTML = textoOriginal;
+                btnRelatorio.disabled = false;
+            });
+        }
+
+        // Simular agendamento de visita
+        function agendarVisita() {
+            const date = prompt('Digite a data da próxima visita (DD/MM/AAAA):');
+            if (date) {
+                alert(`Visita agendada para ${date}!`);
+                // Aqui você faria a requisição para o backend
+            }
+        }
+
+        // Calcular percentuais automaticamente quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Log para debug
+            console.log('PlantIA - Página de detalhes da fazenda carregada');
+            
+            // Adicionar token CSRF se não existir
+            if (!document.querySelector('[name=csrfmiddlewaretoken]')) {
+                const csrfToken = document.createElement('input');
+                csrfToken.type = 'hidden';
+                csrfToken.name = 'csrfmiddlewaretoken';
+                csrfToken.value = '{{ csrf_token }}';
+                document.body.appendChild(csrfToken);
+            }
+        });
+
+        // Weather API functions
+        async function fetchWeather(city) {
+            try {
+                const response = await fetch(`/weather/${encodeURIComponent(city)}/`);
+                if (!response.ok) {
+                    throw new Error('Erro ao buscar dados do clima');
+                }
+                const data = await response.json();
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                updateWeatherUI(data);
+                // Show the weather section if it was hidden
+                document.getElementById('weather-section').style.display = 'block';
+            } catch (error) {
+                console.error('Erro:', error);
+                document.getElementById('weather-section').style.display = 'none';
+            }
+        }
+
+        function updateWeatherUI(data) {
+            try {
+                // Update weather icon
+                const iconCode = data.weather[0].icon;
+                const iconUrl = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+                document.getElementById('weather-icon').src = iconUrl;
+                
+                // Update weather main and description
+                document.getElementById('weather-main').textContent = data.weather[0].main;
+                document.getElementById('weather-description').textContent = data.weather[0].description;
+                
+                // Update temperature
+                document.getElementById('weather-temp').textContent = `${Math.round(data.main.temp)}°C`;
+                
+                // Update humidity
+                document.getElementById('weather-humidity').textContent = `${data.main.humidity}%`;
+                
+                // Update wind speed
+                document.getElementById('weather-wind').textContent = `${Math.round(data.wind.speed * 3.6)} km/h`;
+                
+                // Update last update time
+                const now = new Date();
+                document.getElementById('weather-update-time').textContent = `Última atualização: ${now.toLocaleTimeString()}`;
+            } catch (error) {
+                console.error('Erro ao atualizar UI:', error);
+                document.getElementById('weather-section').style.display = 'none';
+            }
+        }
+
+        // Initialize weather data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // ... existing DOMContentLoaded code ...
+            
+            // Get the city directly from the template context
+            const city = "{{ cidade }}";
+            if (city) {
+                console.log('Fetching weather for city:', city); // Debug log
+                fetchWeather(city);
+                
+                // Update weather every 30 minutes
+                setInterval(() => fetchWeather(city), 30 * 60 * 1000);
+            } else {
+                console.error('City not available');
+                document.getElementById('weather-section').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

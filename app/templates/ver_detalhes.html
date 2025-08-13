@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Detalhes do Produtor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .header-logo::before {
+            content: "🌿";
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(17, 24, 39, 0.8);
+            border-radius: 50px;
+            border: 1px solid #374151;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .btn-back {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: #047857;
+        }
+
+        .btn-back::before {
+            content: "←";
+            font-size: 16px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            margin-bottom: 80px;
+            min-height: calc(100vh - 160px);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #9ca3af;
+        }
+
+        /* Producer Header Section */
+        .producer-header {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .producer-main-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .producer-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .producer-name-section {
+            flex: 1;
+        }
+
+        .producer-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .producer-status {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+        }
+
+        .producer-contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: rgba(17, 24, 39, 0.5);
+            border-radius: 12px;
+            border: 1px solid #374151;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Documents Section */
+        .documents-section {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            background: #059669;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .document-item {
+            background: rgba(17, 24, 39, 0.5);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .document-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .document-value {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 600;
+            font-family: monospace;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-doc-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .toggle-doc-btn:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+
+        .toggle-doc-btn:active {
+            transform: translateY(0);
+        }
+
+        .document-hidden {
+            filter: blur(4px);
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .document-visible {
+            filter: none;
+            user-select: text;
+        }
+
+        /* Farms Section */
+        .farms-section {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .farms-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .add-farm-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-farm-btn:hover {
+            background: #047857;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+        }
+
+        .add-farm-btn::before {
+            content: "+";
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .farms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .farm-card {
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid #374151;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .farm-card:hover {
+            border-color: #059669;
+            box-shadow: 0 8px 32px rgba(5, 150, 105, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .farm-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .farm-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .farm-culture {
+            padding: 4px 12px;
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .farm-location {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .farm-location::before {
+            content: "📍";
+            font-size: 12px;
+        }
+
+        .farm-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .farm-detail-item {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid #374151;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .farm-detail-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .farm-detail-label {
+            font-size: 10px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .farm-detail-value {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .farm-visits {
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid #374151;
+            border-radius: 8px;
+        }
+
+        .visits-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .visit-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .visit-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .visit-label {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .visit-date {
+            font-size: 14px;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .farm-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .farm-action-btn {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-view {
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-view:hover {
+            background: rgba(5, 150, 105, 0.2);
+            border-color: #059669;
+        }
+
+        .btn-edit {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-edit:hover {
+            background: rgba(251, 191, 36, 0.2);
+            border-color: #f59e0b;
+        }
+
+        .btn-delete {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-delete:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #dc2626;
+        }
+
+        .no-farms {
+            text-align: center;
+            padding: 3rem;
+            color: #9ca3af;
+        }
+
+        .no-farms-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .no-farms-text {
+            font-size: 16px;
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .footer-left::before {
+            content: "©";
+            font-weight: 700;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #10b981;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .producer-contact-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .farms-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .producer-header {
+                padding: 20px;
+            }
+            
+            .producer-main-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+            
+            .producer-name {
+                font-size: 24px;
+            }
+            
+            .producer-contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .farms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .farm-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer {
+                padding: 1rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .farms-header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .add-farm-btn {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .producer-header {
+                padding: 16px;
+            }
+            
+            .documents-section,
+            .farms-section {
+                padding: 16px;
+            }
+            
+            .farm-card {
+                padding: 16px;
+            }
+            
+            .producer-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+            
+            .producer-name {
+                font-size: 20px;
+            }
+
+            .farm-actions {
+                flex-direction: column;
+            }
+
+            .farm-action-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="#" class="header-logo"></a>
+                <h1 class="header-title">PlantIA</h1>
+            </div>
+            <div class="header-actions">
+                <div class="user-avatar">{{ user.username|first|upper }}</div>
+                <div class="user-info">
+                    {% if user.is_authenticated %}
+                        <div class="user-name">{{ user.username }}</div>
+                    {% else %}
+                        <div class="user-name">Visitante</div>
+                    {% endif %}
+                    {% if user.is_authenticated %}
+                        <div class="user-role">Agrônomo</div>
+                    {% else %}
+                        <div class="user-role">Convidado</div>
+                    {% endif %}
+                </div>
+                <a href="{% url 'index' %}" class="btn-back">Voltar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Producer Header -->
+            <div class="producer-header">
+                <div class="producer-main-info">
+                    <div class="producer-avatar">
+                        {{ produtor.nome_produtor|slice:":1"|upper }}
+                    </div>
+                    <div class="producer-name-section">
+                        <h1 class="producer-name">{{ produtor.nome_produtor }}</h1>
+                        <div class="producer-status">
+                            {% if produtor.ativo %}
+                                Ativo
+                            {% else %}
+                                Inativo
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="producer-contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-info">
+                            <div class="contact-label">E-mail</div>
+                            <div class="contact-value">{{ produtor.email|default:"Não informado" }}</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Telefone</div>
+                            <div class="contact-value">{{ produtor.telefone|default:"Não informado" }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Section -->
+            <div class="documents-section">
+                <div class="section-title">
+                    <div class="section-icon">📋</div>
+                    Documentação
+                </div>
+                <div class="documents-grid">
+                    {% if produtor.cpf %}
+                    <div class="document-item">
+                        <div class="document-label">CPF</div>
+                        <div class="document-value document-hidden" id="cpf-value">{{ produtor.cpf }}</div>
+                        <button class="toggle-doc-btn" onclick="toggleDocument('cpf-value', this)">👁️ Mostrar</button>
+                    </div>
+                    {% endif %}
+                    {% if produtor.cnpj %}
+                    <div class="document-item">
+                        <div class="document-label">CNPJ</div>
+                        <div class="document-value document-hidden" id="cnpj-value">{{ produtor.cnpj }}</div>
+                        <button class="toggle-doc-btn" onclick="toggleDocument('cnpj-value', this)">👁️ Mostrar</button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Farms Section -->
+            <div class="farms-section">
+                <div class="farms-header">
+                    <div class="section-title">
+                        <div class="section-icon">🏡</div>
+                        Fazendas Cadastradas
+                    </div>
+                    <a href="{% url 'adicionar_fazenda' produtor.id %}" class="add-farm-btn">Nova Fazenda</a>
+                </div>
+
+                <div class="farms-grid">
+                    {% if fazendas %}
+                        {% for fazenda in fazendas %}
+                        <div class="farm-card">
+                            <div class="farm-header">
+                                <h4 class="farm-name">{{ fazenda.nome_fazenda }}</h4>
+                                <div class="farm-culture">{{ fazenda.cultura_principal|default:"Não informado" }}</div>
+                            </div>
+
+                            <div class="farm-location">
+                                {{ fazenda.cidade|default:"" }}{% if fazenda.cidade and fazenda.estado %}, {% endif %}{{ fazenda.estado|default:"" }}
+                                {% if not fazenda.cidade and not fazenda.estado %}
+                                    Localização não informada
+                                {% endif %}
+                            </div>
+
+                            <div class="farm-details">
+                                <div class="farm-detail-item">
+                                    <div class="farm-detail-label">Total Hectares</div>
+                                    <div class="farm-detail-value">{{ fazenda.hectares|default:"0" }} ha</div>
+                                </div>
+                                <div class="farm-detail-item">
+                                    <div class="farm-detail-label">Hectares Plantados</div>
+                                    <div class="farm-detail-value">{{ fazenda.hectares_plantados|default:"0" }} ha</div>
+                                </div>
+                            </div>
+
+                            <div class="farm-detail-item full-width">
+                                <div class="farm-detail-label">Status da Safra</div>
+                                <div class="farm-detail-value">{{ fazenda.status_safra|default:"Não informado" }}</div>
+                            </div>
+
+                            <div class="farm-visits">
+                                <div class="visits-title">Visitas</div>
+                                <div class="visit-row">
+                                    <span class="visit-label">Última visita:</span>
+                                    <span class="visit-date">
+                                        {% if fazenda.data_ultima_visita %}
+                                            {{ fazenda.data_ultima_visita|date:"d/m/Y" }}
+                                        {% else %}
+                                            Não registrada
+                                        {% endif %}
+                                    </span>
+                                </div>
+                                <div class="visit-row">
+                                    <span class="visit-label">Próxima visita:</span>
+                                    <span class="visit-date">
+                                        {% if fazenda.data_proxima_visita %}
+                                            {{ fazenda.data_proxima_visita|date:"d/m/Y" }}
+                                        {% else %}
+                                            Não agendada
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+
+                            {% if fazenda.coordenadas %}
+                            <div class="farm-detail-item full-width" style="margin-top: 12px;">
+                                <div class="farm-detail-label">Coordenadas</div>
+                                <div class="farm-detail-value">{{ fazenda.coordenadas }}</div>
+                            </div>
+                            {% endif %}
+
+                            <div class="farm-actions">
+                                <a href="{% url 'ver_detalhes_fazenda' fazenda.id %}" class="farm-action-btn btn-view">
+                                    👁 Ver Detalhes
+                                </a>
+                                <a href="#" class="farm-action-btn btn-edit">
+                                    ✏ Editar
+                                </a>
+                                <form method="post" action="#" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="farm-action-btn btn-delete" onclick="return confirm('Tem certeza que deseja deletar esta fazenda?')">
+                                        🗑 Deletar
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="no-farms">
+                            <div class="no-farms-icon">🏡</div>
+                            <div class="no-farms-text">Nenhuma fazenda cadastrada</div>
+                            <a href="{% url 'adicionar_fazenda' produtor.id %}" class="add-farm-btn">Adicionar Primeira Fazenda</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">2025 PlantIA - Conectando agrônomos e produtores rurais</div>
+            <div class="footer-right">
+                <a href="#" class="footer-link">Suporte</a>
+                <a href="#" class="footer-link">Política de Privacidade</a>
+                <a href="#" class="footer-link">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Função para mostrar/esconder documentos
+        function toggleDocument(elementId, button) {
+            const documentElement = document.getElementById(elementId);
+            
+            if (!documentElement) {
+                console.error('Elemento não encontrado:', elementId);
+                return;
+            }
+            
+            // Verifica se o documento está escondido ou visível
+            const isHidden = documentElement.classList.contains('document-hidden');
+            
+            if (isHidden) {
+                // Mostrar documento
+                documentElement.classList.remove('document-hidden');
+                documentElement.classList.add('document-visible');
+                button.innerHTML = '🙈 Esconder';
+                button.style.background = '#dc2626'; // vermelho
+            } else {
+                // Esconder documento
+                documentElement.classList.remove('document-visible');
+                documentElement.classList.add('document-hidden');
+                button.innerHTML = '👁️ Mostrar';
+                button.style.background = '#059669'; // verde original
+            }
+        }
+
+        // Função adicional para esconder todos os documentos (opcional)
+        function hideAllDocuments() {
+            const allDocuments = document.querySelectorAll('.document-value');
+            const allButtons = document.querySelectorAll('.toggle-doc-btn');
+            
+            allDocuments.forEach(doc => {
+                doc.classList.remove('document-visible');
+                doc.classList.add('document-hidden');
+            });
+            
+            allButtons.forEach(btn => {
+                btn.innerHTML = '👁️ Mostrar';
+                btn.style.background = '#059669';
+            });
+        }
+
+        // Função adicional para mostrar todos os documentos (opcional)
+        function showAllDocuments() {
+            const allDocuments = document.querySelectorAll('.document-value');
+            const allButtons = document.querySelectorAll('.toggle-doc-btn');
+            
+            allDocuments.forEach(doc => {
+                doc.classList.remove('document-hidden');
+                doc.classList.add('document-visible');
+            });
+            
+            allButtons.forEach(btn => {
+                btn.innerHTML = '🙈 Esconder';
+                btn.style.background = '#dc2626';
+            });
+        }
+
+        // Event listener para quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('PlantIA - Sistema de toggle de documentos carregado');
+            
+            // Garantir que todos os documentos comecem escondidos
+            const allDocuments = document.querySelectorAll('.document-value');
+            allDocuments.forEach(doc => {
+                if (!doc.classList.contains('document-hidden')) {
+                    doc.classList.add('document-hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Adicionar Fazenda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: rgba(75, 85, 99, 0.8);
+            transform: translateX(-2px);
+        }
+
+        .back-btn::before {
+            content: "←";
+            font-size: 16px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-card {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            color: #d1d5db;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: #6b7280;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon::before {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #6b7280;
+            pointer-events: none;
+        }
+
+        .input-farm::before { content: "🏡"; }
+        .input-area::before { content: "📏"; }
+        .input-location::before { content: "📍"; }
+        .input-date::before { content: "📅"; }
+        .input-plant::before { content: "🌱"; }
+        .input-coords::before { content: "🗺️"; }
+
+        .form-actions {
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+        }
+
+        .btn-secondary {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(75, 85, 99, 0.8);
+        }
+
+        .field-description {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .form-card {
+                padding: 24px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="{% url 'index' %}" class="back-btn">Voltar</a>
+                <h1 class="page-title">Adicionar Nova Fazenda</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <form action="{% url 'adicionar_fazenda' produtor.id %}" method="POST">
+                    {% csrf_token %}
+                    
+                    <!-- Informações Básicas -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>🏡</span>
+                            Informações da Propriedade
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nome_fazenda" class="form-label">
+                                    Nome da Fazenda <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-farm">
+                                    <input 
+                                        type="text" 
+                                        id="nome_fazenda" 
+                                        name="nome_fazenda" 
+                                        class="form-input" 
+                                        placeholder="Digite o nome da fazenda"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="produtor" class="form-label">
+                                    Produtor Responsável <span class="required">*</span>
+                                </label>
+                                <select id="produtor" name="produtor" class="form-select" required>
+                                    <option value="">Selecione o produtor</option>
+                                    <!-- Options serão populadas pelo Django -->
+                                    <option value="{{ produtor.id }}" selected>{{ produtor.nome_produtor }}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informações de Área -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📏</span>
+                            Área e Dimensões
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="hectares" class="form-label">
+                                    Área Total (hectares) <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-area">
+                                    <input 
+                                        type="number" 
+                                        id="hectares" 
+                                        name="hectares" 
+                                        class="form-input" 
+                                        placeholder="0"
+                                        min="0"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="hectares_plantados" class="form-label">
+                                    Hectares Plantados <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-area">
+                                    <input 
+                                        type="number" 
+                                        id="hectares_plantados" 
+                                        name="hectares_plantados" 
+                                        class="form-input" 
+                                        placeholder="0"
+                                        min="0"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Área efetivamente cultivada
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Localização -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📍</span>
+                            Localização
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="estado" class="form-label">
+                                    Estado <span class="required">*</span>
+                                </label>
+                                <select id="estado" name="estado" class="form-select" required>
+                                    <option value="">Selecione o estado</option>
+                                    <option value="AC">Acre</option>
+                                    <option value="AL">Alagoas</option>
+                                    <option value="AP">Amapá</option>
+                                    <option value="AM">Amazonas</option>
+                                    <option value="BA">Bahia</option>
+                                    <option value="CE">Ceará</option>
+                                    <option value="DF">Distrito Federal</option>
+                                    <option value="ES">Espírito Santo</option>
+                                    <option value="GO">Goiás</option>
+                                    <option value="MA">Maranhão</option>
+                                    <option value="MT">Mato Grosso</option>
+                                    <option value="MS">Mato Grosso do Sul</option>
+                                    <option value="MG">Minas Gerais</option>
+                                    <option value="PA">Pará</option>
+                                    <option value="PB">Paraíba</option>
+                                    <option value="PR">Paraná</option>
+                                    <option value="PE">Pernambuco</option>
+                                    <option value="PI">Piauí</option>
+                                    <option value="RJ">Rio de Janeiro</option>
+                                    <option value="RN">Rio Grande do Norte</option>
+                                    <option value="RS">Rio Grande do Sul</option>
+                                    <option value="RO">Rondônia</option>
+                                    <option value="RR">Roraima</option>
+                                    <option value="SC">Santa Catarina</option>
+                                    <option value="SP">São Paulo</option>
+                                    <option value="SE">Sergipe</option>
+                                    <option value="TO">Tocantins</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="cidade" class="form-label">
+                                    Cidade <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-location">
+                                    <input 
+                                        type="text" 
+                                        id="cidade" 
+                                        name="cidade" 
+                                        class="form-input" 
+                                        placeholder="Nome da cidade"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="coordenadas" class="form-label">
+                                    Coordenadas GPS
+                                </label>
+                                <div class="input-icon input-coords">
+                                    <input 
+                                        type="text" 
+                                        id="coordenadas" 
+                                        name="coordenadas" 
+                                        class="form-input" 
+                                        placeholder="-15.7942, -47.8822"
+                                        maxlength="50"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Formato: latitude, longitude (opcional)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cultivo e Produção -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>🌾</span>
+                            Cultivo e Produção
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="cultura_principal" class="form-label">
+                                    Cultura Principal <span class="required">*</span>
+                                </label>
+                                <div class="input-icon input-plant">
+                                    <input 
+                                        type="text" 
+                                        id="cultura_principal" 
+                                        name="cultura_principal" 
+                                        class="form-input" 
+                                        placeholder="Ex: Soja, Milho, Algodão"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="status_safra" class="form-label">
+                                    Status da Safra <span class="required">*</span>
+                                </label>
+                                <select id="status_safra" name="status_safra" class="form-select" required>
+                                    <option value="">Selecione o status</option>
+                                    <option value="Planejamento">Planejamento</option>
+                                    <option value="Preparo do Solo">Preparo do Solo</option>
+                                    <option value="Plantio">Plantio</option>
+                                    <option value="Germinação">Germinação</option>
+                                    <option value="Crescimento">Crescimento</option>
+                                    <option value="Floração">Floração</option>
+                                    <option value="Frutificação">Frutificação</option>
+                                    <option value="Maturação">Maturação</option>
+                                    <option value="Colheita">Colheita</option>
+                                    <option value="Pós-Colheita">Pós-Colheita</option>
+                                    <option value="Pousio">Pousio</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agendamento de Visitas -->
+                    <div class="form-section">
+                        <h2 class="section-title">
+                            <span>📅</span>
+                            Histórico de Visitas
+                        </h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="data_ultima_visita" class="form-label">
+                                    Data da Última Visita
+                                </label>
+                                <div class="input-icon input-date">
+                                    <input 
+                                        type="date" 
+                                        id="data_ultima_visita" 
+                                        name="data_ultima_visita" 
+                                        class="form-input"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="data_proxima_visita" class="form-label">
+                                    Próxima Visita Agendada
+                                </label>
+                                <div class="input-icon input-date">
+                                    <input 
+                                        type="date" 
+                                        id="data_proxima_visita" 
+                                        name="data_proxima_visita" 
+                                        class="form-input"
+                                    >
+                                </div>
+                                <div class="field-description">
+                                    Agende a próxima visita técnica
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ações do Formulário -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary">
+                            <span>✖</span>
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <span>✓</span>
+                            Adicionar Fazenda
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Validação de hectares plantados não pode ser maior que hectares totais
+        document.getElementById('hectares_plantados').addEventListener('blur', function(e) {
+            const hectaresTotal = parseFloat(document.getElementById('hectares').value) || 0;
+            const hectaresPlantados = parseFloat(e.target.value) || 0;
+            
+            if (hectaresPlantados > hectaresTotal && hectaresTotal > 0) {
+                alert('A área plantada não pode ser maior que a área total da fazenda!');
+                e.target.focus();
+                e.target.style.borderColor = '#ef4444';
+            } else {
+                e.target.style.borderColor = '#374151';
+            }
+        });
+
+        // Validação de coordenadas GPS básica
+        document.getElementById('coordenadas').addEventListener('blur', function(e) {
+            const coords = e.target.value.trim();
+            if (coords) {
+                const coordsRegex = /^-?\d+\.?\d*,\s*-?\d+\.?\d*$/;
+                if (!coordsRegex.test(coords)) {
+                    alert('Formato de coordenadas inválido. Use: latitude, longitude (ex: -15.7942, -47.8822)');
+                    e.target.style.borderColor = '#ef4444';
+                } else {
+                    e.target.style.borderColor = '#374151';
+                }
+            }
+        });
+
+        // Auto-completar cultura principal com sugestões
+        document.getElementById('cultura_principal').addEventListener('input', function(e) {
+            const value = e.target.value.toLowerCase();
+            const culturas = ['soja', 'milho', 'algodão', 'cana-de-açúcar', 'café', 'arroz', 'feijão', 'trigo', 'sorgo', 'girassol'];
+            
+            // Simples auto-complete visual feedback
+            const matches = culturas.filter(cultura => cultura.includes(value));
+            if (matches.length > 0 && value.length > 2) {
+                e.target.style.borderColor = '#059669';
+            }
+        });
+
+        // Botão cancelar
+        document.querySelector('.btn-secondary').addEventListener('click', function() {
+            if (confirm('Tem certeza que deseja cancelar? Os dados não salvos serão perdidos.')) {
+                window.history.back();
+            }
+        });
+
+        // Set data mínima para próxima visita como hoje
+        document.getElementById('data_proxima_visita').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>

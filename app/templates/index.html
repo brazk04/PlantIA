@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantIA - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d3748 50%, #1a4437 100%);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Header Styles */
+        .header {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        .header-logo::before {
+            content: "🌿";
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: rgba(17, 24, 39, 0.8);
+            border-radius: 50px;
+            border: 1px solid #374151;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            margin-bottom: 80px;
+            min-height: calc(100vh - 160px);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #9ca3af;
+        }
+
+        .add-producer-btn {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-producer-btn:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+
+        .add-producer-btn::before {
+            content: "➕";
+            font-size: 16px;
+        }
+
+        /* Producer Card */
+        .producers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 24px;
+            margin-top: 2rem;
+        }
+
+        .producer-card {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid #374151;
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .producer-card:hover {
+            border-color: #059669;
+            box-shadow: 0 8px 32px rgba(5, 150, 105, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .producer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .producer-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: 700;
+            margin-right: 16px;
+        }
+
+        .producer-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: rgba(5, 150, 105, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(5, 150, 105, 0.3);
+        }
+
+        .producer-info {
+            flex: 1;
+        }
+
+        .producer-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .producer-email {
+            font-size: 14px;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .producer-email::before {
+            content: "📧";
+            font-size: 12px;
+        }
+
+        .producer-phone {
+            font-size: 14px;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .producer-phone::before {
+            content: "📱";
+            font-size: 12px;
+        }
+
+        .producer-details {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px;
+            background: rgba(17, 24, 39, 0.5);
+            border-radius: 8px;
+            border: 1px solid #374151;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #9ca3af;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .detail-value.cpf::before {
+            content: "CPF: ";
+            color: #9ca3af;
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        .detail-value.cnpj::before {
+            content: "CNPJ: ";
+            color: #9ca3af;
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        .producer-actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            min-width: 120px;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(75, 85, 99, 0.5);
+            color: #d1d5db;
+            border: 1px solid #4b5563;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(75, 85, 99, 0.8);
+            border-color: #6b7280;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+        }
+
+        .btn-delete {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-delete:hover {
+            background: #b91c1c;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #9ca3af;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .empty-description {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid #374151;
+            padding: 1rem 2rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .footer-left::before {
+            content: "©";
+            font-weight: 700;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-link {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #10b981;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .producers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .producer-actions {
+                flex-direction: column;
+            }
+            
+            .footer {
+                padding: 1rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <a href="#" class="header-logo"></a>
+                <h1 class="header-title">PlantIA</h1>
+            </div>
+            <div class="header-actions">
+                <div class="header-user">
+                    <div class="user-avatar">{{ user.username|first|upper }}</div>
+                    <div class="user-info">
+                        {% if user.is_authenticated %}
+                            <div class="user-name">{{ user.username }}</div>
+                        {% else %}
+                            <div class="user-name">Visitante</div>
+                        {% endif %}
+                        {% if user.is_authenticated %}
+                            <div class="user-role">Agrônomo</div>
+                        {% else %}
+                            <div class="user-role">Convidado</div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <a href="{% url 'sair' %}" class="logout-btn">Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h2 class="page-title">Dashboard</h2>
+                    <p class="page-subtitle">Gerencie seus produtores rurais</p>
+                </div>
+                <a href="{% url 'adicionar_produtor' %}" class="add-producer-btn">Adicionar Produtor</a>
+            </div>
+
+            {% if dados %}
+                <div class="producers-grid">
+                    {% for produtor in dados %}
+                        <div class="producer-card">
+                            <div class="producer-header">
+                                <div style="display: flex; align-items: center; flex: 1;">
+                                    <div class="producer-avatar">
+                                        {{ produtor.nome_produtor|first|upper }}
+                                    </div>
+                                    <div class="producer-info">
+                                        <h3 class="producer-name">{{ produtor.nome_produtor }}</h3>
+                                        {% if produtor.email %}
+                                            <div class="producer-email">{{ produtor.email }}</div>
+                                        {% endif %}
+                                        {% if produtor.telefone %}
+                                            <div class="producer-phone">{{ produtor.telefone }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="producer-status status-active">Ativo</div>
+                            </div>
+
+                            <div class="producer-details">
+                                {% if produtor.cpf %}
+                                    <div class="detail-item">
+                                        <div class="detail-label">Documento</div>
+                                        <div class="detail-value cpf">***********</div>
+                                    </div>
+                                {% endif %}
+                                
+                                {% if produtor.cnpj %}
+                                    <div class="detail-item">
+                                        <div class="detail-label">Empresa</div>
+                                        <div class="detail-value cnpj">*************</div>
+                                    </div>
+                                {% endif %}
+                                
+                                {% if produtor.email %}
+                                    <div class="detail-item">
+                                        <div class="detail-label">E-mail</div>
+                                        <div class="detail-value">{{ produtor.email }}</div>
+                                    </div>
+                                {% endif %}
+                                
+                                {% if produtor.telefone %}
+                                    <div class="detail-item">
+                                        <div class="detail-label">Telefone</div>
+                                        <div class="detail-value">{{ produtor.telefone }}</div>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="producer-actions">
+                                <a class="btn-primary" href="{% url 'ver_detalhes' produtor.id %}">
+                                    👁️ Ver Detalhes
+                                </a>
+                                <a href="https://wa.me/qr/N6SYDGHH474OL1" class="btn-whatsapp">
+                                    💬 WhatsApp
+                                </a>
+                                <a href="{% url 'editar_produtor' produtor.id %}" class="btn-secondary">
+                                    ✏️ Editar
+                                </a>
+                                <a href="{% url 'excluir_produtor' produtor.id %}" class="btn-delete" onclick="return confirm('Tem certeza que deseja excluir este produtor?')">
+                                    🗑️ Excluir
+                                </a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-icon">🌾</div>
+                    <h3 class="empty-title">Nenhum produtor encontrado</h3>
+                    <p class="empty-description">Comece adicionando seu primeiro produtor rural para gerenciar suas informações.</p>
+                    <a href="{% url 'adicionar_produtor' %}" class="btn-primary">Adicionar Primeiro Produtor</a>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">2025 PlantIA - Conectando agrônomos e produtores rurais</div>
+            <div class="footer-right">
+                <a href="#" class="footer-link">Suporte</a>
+                <a href="#" class="footer-link">Política de Privacidade</a>
+                <a href="#" class="footer-link">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
